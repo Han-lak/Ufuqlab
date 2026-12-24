@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- MODIFIE ICI : titre et résumé pour les moteurs de recherche. -->
+  <title>Soutien en Sciences de l’ingénieur en ligne | Ufuq Lab</title>
+
+  <!-- MODIFIE ICI -->
+  <meta name="description" content="Préparez le bac en Sciences de l’ingénieur avec Ufuq Lab en Ligne. Cours en ligne, simulations et annales corrigées. Demandez votre évaluation gratuite.">
+
+  <!-- Aperçu du lien sur WhatsApp et Facebook. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_MA">
+
+  <!-- MODIFIE ICI -->
+  <meta property="og:site_name" content="Ufuq Lab">
+
+  <!-- MODIFIE ICI -->
+  <meta property="og:title" content="Soutien en Sciences de l’ingénieur en Ligne | Ufuq Lab">
+
+  <!-- MODIFIE ICI -->
+  <meta property="og:description" content="Préparez le bac en Sciences de l’ingénieur avec Ufuq Lab en Ligne. Cours en ligne, simulations et annales corrigées. Demandez votre évaluation gratuite.">
+
+  <!-- MODIFIE ICI : après publication, adapte les URL et décommente ces trois lignes.
+  <meta property="og:url" content="https://ton-compte.github.io/ton-projet/">
+  <meta property="og:image" content="https://ton-compte.github.io/ton-projet/images/apercu.jpg">
+  <meta property="og:image:alt" content="Cours en ligne de Sciences de l’ingénieur avec Ufuq Lab">
+  -->
+
+  <!-- Ces deux fichiers seront placés à côté de cette page. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- MODIFIE ICI : raccourci pour les personnes qui naviguent au clavier. -->
+  <a class="evitement" href="#contenu">
+    Aller au contenu
+  </a>
+
+  <!-- Dessins réutilisables avec la balise use. -->
+  <svg width="0" height="0" aria-hidden="true" class="symboles">
+    <defs>
+
+      <!-- Logo représentant un horizon. -->
+      <g id="logo">
+        <path d="M5 30a19 19 0 0 1 38 0M2 30h44M9 36h30M17 42h14"/>
+        <path class="accent"
+              d="M13 30a11 11 0 0 1 22 0M24 2v4M5 11l3 3M43 11l-3 3"/>
+      </g>
+
+      <!-- Icône WhatsApp. -->
+      <g id="whatsapp">
+        <path d="M21.5 12a9.5 9.5 0 0 1-14 8.4L2 22l1.6-5.5A9.5 9.5 0 1 1 21.5 12Z"/>
+        <path d="M8 7l2 3-1 1.5a9 9 0 0 0 3.5 3.5l1.5-1 3 2c-.5 4-6 1.5-9-2S5.5 7.6 8 7Z"/>
+      </g>
+
+    </defs>
+  </svg>
+
+  <!-- ==========================================
+       EN-TÊTE ET MENU PRINCIPAL
+       ========================================== -->
+
+  <header class="entete">
+
+    <div class="conteneur barre">
+
+      <!-- MODIFIE ICI : nom et lien vers l’accueil. -->
+      <a class="marque" href="#accueil" aria-label="Ufuq Lab, accueil">
+
+        <svg width="44"
+             height="44"
+             viewBox="0 0 48 48"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="3"
+             aria-hidden="true">
+
+          <use href="#logo"/>
+
+        </svg>
+
+        <span>Ufuq <strong>Lab</strong></span>
+
+      </a>
+
+      <!-- MODIFIE ICI : le script affichera ce bouton sur mobile. -->
+      <button id="bouton-menu"
+              type="button"
+              aria-label="Menu principal"
+              aria-controls="navigation"
+              aria-expanded="false"
+              hidden>
+
+        <svg width="28"
+             height="28"
+             viewBox="0 0 24 24"
+             stroke="currentColor"
+             stroke-width="2"
+             aria-hidden="true">
+
+          <path d="M3 5h18M3 12h18M3 19h18"/>
+
+        </svg>
+
+      </button>
+
+      <!-- MODIFIE ICI : intitulés du menu. -->
+      <nav id="navigation" aria-label="Navigation principale">
+
+        <!-- MODIFIE ICI -->
+        <a href="#accueil">Accueil</a>
+
+        <!-- MODIFIE ICI -->
+        <a href="#apropos">À propos</a>
+
+        <!-- MODIFIE ICI -->
+        <a href="#services">Services</a>
+
+        <!-- MODIFIE ICI -->
+        <a href="#atouts">Nos atouts</a>
+
+        <!-- MODIFIE ICI -->
+        <a href="#avis">Avis</a>
+
+        <!-- MODIFIE ICI -->
+        <a class="bouton contact-nav" href="#contact">
+          Contact
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- Contenu principal du site. -->
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ==========================================
+         1. BANNIÈRE D'ACCUEIL
+         ========================================== -->
+
+    <section id="accueil"
+             class="banniere"
+             aria-labelledby="titre-accueil">
+
+      <div class="conteneur duo">
+
+        <!-- Partie gauche de la bannière. -->
+
+        <div>
+
+          <!-- MODIFIE ICI -->
+          <p class="repere">
+            En ligne · 2ᵉ bac et post-bac
+          </p>
+
+          <!-- MODIFIE ICI : garde un seul h1 sur la page. -->
+          <h1 id="titre-accueil">
+            Soutien en
+            <span>Sciences de l’ingénieur</span>
+            en Ligne
+          </h1>
+
+          <!-- MODIFIE ICI -->
+          <p class="slogan" lang="en">
+            Where systems make sense
+          </p>
+
+          <!-- Vérifie le numéro fourni avant publication.
+               Il semble trop long. -->
+
+          <div class="actions">
+
+            <!-- MODIFIE ICI : numéro avec + pour les appels. -->
+            <a class="bouton secondaire"
+               href="tel:+21260788507943">
+
+              <svg width="22"
+                   height="22"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   aria-hidden="true">
+
+                <path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2Z"/>
+
+              </svg>
+
+              <!-- MODIFIE ICI -->
+              Appeler
+
+            </a>
+
+            <!-- MODIFIE ICI : numéro sans + ni espaces pour WhatsApp. -->
+            <a class="bouton principal"
+               href="https://wa.me/21260788507943">
+
+              <svg width="23"
+                   height="23"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   aria-hidden="true">
+
+                <use href="#whatsapp"/>
+
+              </svg>
+
+              <!-- MODIFIE ICI -->
+              Écrire sur WhatsApp
+
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- Partie droite de la bannière. -->
+        <!-- Illustration technique intégrée, sans image à télécharger. -->
+
+        <figure class="mecanisme">
+
+          <svg viewBox="0 0 460 480"
+               width="100%"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linejoin="round"
+               role="img"
+               aria-labelledby="titre-schema">
+
+            <!-- MODIFIE ICI : description pour les lecteurs d’écran. -->
+            <title id="titre-schema">
+              La manivelle tourne et la bielle fait coulisser le piston.
+            </title>
+
+            <!-- Axes et guides du piston. -->
+
+            <g class="guides">
+
+              <path stroke-dasharray="12 5 2 5"
+                    d="M178 12v456M48 353h260"/>
+
+              <circle cx="178" cy="353" r="103"/>
+
+              <path d="M84 32v177h12V32M272 32v177h-12V32M34 52v129M26 52h47M26 181h47"/>
+
+              <path d="M29 62l5-10 5 10M29 171l5 10 5-10"/>
+
+            </g>
+
+            <!-- Piston et segments. -->
+
+            <path class="metal"
+                  d="M102 181V58q0-6 6-6h140q6 0 6 6v123h-38l-14-23h-48l-14 23Z"/>
+
+            <path d="M102 67h152M102 74h152M102 84h152M102 91h152M102 101h152"/>
+
+            <circle cx="178" cy="133" r="24"/>
+
+            <!-- Manivelle et trajectoire de son axe. -->
+
+            <circle cx="178"
+                    cy="353"
+                    r="84"
+                    stroke-dasharray="5 6"/>
+
+            <g transform="translate(178 353) rotate(-33.3)">
+
+              <path class="metal"
+                    d="M-22-26 84-19a19 19 0 0 1 0 38L-22 26-63 51a81 81 0 0 1 0-102Z"/>
+
+              <circle r="23"/>
+              <circle r="10"/>
+
+            </g>
+
+            <!-- Bielle reliant les deux axes. -->
+
+            <g class="accent"
+               transform="translate(178 133) rotate(-22)">
+
+              <path class="bielle"
+                    d="M-12 14a18 18 0 1 1 24 0l6 153a27 27 0 1 1-36 0Z"/>
+
+              <path d="M-5 27H5l5 127h-20Z"/>
+
+              <circle r="8"/>
+              <circle cy="188" r="15"/>
+
+            </g>
+
+            <!-- Traits de repérage et légendes. -->
+
+            <path class="accent"
+                  d="M245 114h43l34-34h16M224 222h64l34-32h16M200 354h88l34 32h16"/>
+
+            <g fill="currentColor"
+               stroke="none"
+               font-size="18">
+
+              <!-- MODIFIE ICI -->
+              <text x="346" y="86">Piston</text>
+
+              <!-- MODIFIE ICI -->
+              <text x="346" y="196">Bielle</text>
+
+              <!-- MODIFIE ICI -->
+              <text x="346" y="392">Manivelle</text>
+
+            </g>
+
+          </svg>
+
+          <!-- MODIFIE ICI -->
+          <figcaption>
+            Fig. 01 · Système bielle-manivelle
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         2. À PROPOS
+         ========================================== -->
+
+    <section id="apropos"
+             class="section apparition"
+             aria-labelledby="titre-apropos">
+
+      <div class="conteneur duo">
+
+        <div>
+
+          <!-- MODIFIE ICI -->
+          <h2 id="titre-apropos">
+            À propos d’Ufuq Lab
+          </h2>
+
+          <!-- MODIFIE ICI : ajoute ta photo dans images/
+               puis décommente la ligne suivante.
+
+          <img src="images/cours.jpg"
+               loading="lazy"
+               alt="Étude d’un mécanisme pendant un cours en ligne Ufuq Lab">
+
+          -->
+
+        </div>
+
+        <div>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Ufuq Lab accompagne les élèves de 2ᵉ bac dans
+            l’apprentissage des Sciences de l’ingénieur en ligne.
+          </p>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Notre approche relie les notions du programme à des
+            exemples concrets et des simulations inspirées de
+            l’industrie.
+          </p>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Les cours sont assurés par un ingénieur d’État en
+            mécanique, avec une pédagogie claire, progressive et
+            adaptée au niveau de chaque élève.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         3. NOS SERVICES
+         ========================================== -->
+
+    <section id="services"
+             class="section apparition"
+             aria-labelledby="titre-services">
+
+      <div class="conteneur">
+
+        <!-- MODIFIE ICI -->
+        <h2 id="titre-services">
+          Nos services
+        </h2>
+
+        <div class="grille">
+
+          <!-- SERVICE 1 : Sciences de l’ingénieur. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.5"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Soutien en Sciences de l’ingénieur</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Comprenez le fonctionnement des systèmes,
+              la modélisation et le dessin industriel grâce
+              à des explications pas à pas.
+            </p>
+
+          </article>
+
+          <!-- SERVICE 2 : Préparation au bac. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 5v15M5 8h4M15 8h4M5 12h4M15 12h4"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Préparation au bac</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Préparez l’épreuve avec des exercices guidés
+              et des annales corrigées.
+            </p>
+
+          </article>
+
+          <!-- SERVICE 3 : Cours individuels. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Cours individuels</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Travaillez à votre rythme sur les difficultés
+              qui vous freinent et les objectifs que vous visez.
+            </p>
+
+          </article>
+
+          <!-- SERVICE 4 : Cours en groupe. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8M17 15q5 1 5 6"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Cours en groupe</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Comparez vos méthodes, posez vos questions
+              et résolvez des exercices ensemble.
+            </p>
+
+          </article>
+
+          <!-- SERVICE 5 : Évaluation initiale. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M8 5H4v17h16V5h-4M8 2h8v5H8ZM8 14l3 3 5-6"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Évaluation initiale gratuite</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Identifiez vos acquis et les notions à travailler
+              en priorité avant de commencer les cours.
+            </p>
+
+          </article>
+
+          <!-- SERVICE 6 : Applications industrielles. -->
+
+          <article class="carte">
+
+            <svg width="36"
+                 height="36"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+              <path d="M2 21V10l7-4v5l7-4v5h6v9ZM18 12V3h3v9M6 16v1M11 16v1M16 16v1"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            <h3>Applications industrielles</h3>
+
+            <!-- MODIFIE ICI -->
+            <p>
+              Reliez la théorie à la pratique grâce à des
+              simulations et à des exemples de mécanismes
+              industriels.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         4. POURQUOI CHOISIR UFUQ LAB ?
+         ========================================== -->
+
+    <section id="atouts"
+             class="section apparition"
+             aria-labelledby="titre-atouts">
+
+      <div class="conteneur duo">
+
+        <!-- MODIFIE ICI -->
+        <h2 id="titre-atouts">
+          Pourquoi choisir Ufuq Lab ?
+        </h2>
+
+        <ul class="atouts">
+
+          <!-- MODIFIE ICI -->
+          <li>
+            Des cours adaptés à votre niveau et à votre rythme.
+          </li>
+
+          <!-- MODIFIE ICI -->
+          <li>
+            Des réponses rapides et des horaires flexibles.
+          </li>
+
+          <!-- MODIFIE ICI -->
+          <li>
+            Un accompagnement par un ingénieur en mécanique
+            expérimenté dans l’industrie.
+          </li>
+
+          <!-- MODIFIE ICI -->
+          <li>
+            Une pédagogie sur mesure pour les ingénieurs
+            de demain.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         5. AVIS CLIENTS
+         ========================================== -->
+
+    <!-- Remplace chaque carte uniquement par
+         un témoignage authentique. -->
+
+    <section id="avis"
+             class="section apparition"
+             aria-labelledby="titre-avis">
+
+      <div class="conteneur">
+
+        <!-- MODIFIE ICI -->
+        <h2 id="titre-avis">
+          Avis clients
+        </h2>
+
+        <div class="grille">
+
+          <!-- MODIFIE ICI -->
+          <p class="carte">
+            Les Sciences de l’ingénieur étaient une matière que je trouvais très abstraite. Grâce aux simulations et aux exemples industriels, j’arrive enfin à visualiser le fonctionnement des mécanismes et à comprendre ce que je fais dans les exercices.
+          </p>
+
+          <!-- MODIFIE ICI -->
+          <p class="carte">
+            Ce que j’apprécie le plus, c’est la méthode de travail. On prend le temps de comprendre mes erreurs et de revoir les notions qui me posent problème. J’aborde désormais les sujets du national avec beaucoup plus de confiance.
+          </p>
+
+          <!-- MODIFIE ICI -->
+          <p class="carte">
+            J’ai particulièrement apprécié le sérieux de l’accompagnement, la disponibilité et la capacité à s’adapter au rythme de ma fille. L’expérience industrielle apporte une vraie valeur ajoutée aux explications et lui donne davantage envie de découvrir le métier d’ingénieur.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         6. CONTACT
+         ========================================== -->
+
+    <section id="contact"
+             class="section apparition"
+             aria-labelledby="titre-contact">
+
+      <div class="conteneur duo">
+
+        <div>
+
+          <!-- MODIFIE ICI -->
+          <h2 id="titre-contact">
+            Contactez Ufuq Lab
+          </h2>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Indiquez votre niveau et le chapitre qui vous
+            pose problème pour organiser votre évaluation
+            gratuite.
+          </p>
+
+        </div>
+
+        <address>
+
+          <!-- MODIFIE ICI : vérifie aussi les deux liens de la bannière. -->
+
+          <a class="bouton principal"
+             href="https://wa.me/21260788507943">
+
+            <svg width="23"
+                 height="23"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <use href="#whatsapp"/>
+
+            </svg>
+
+            <!-- MODIFIE ICI -->
+            Écrire sur WhatsApp
+
+          </a>
+
+          <!-- MODIFIE ICI : change l’adresse aux deux endroits. -->
+
+          <a href="mailto:Ufuq.lab@gmail.com">
+            Ufuq.lab@gmail.com
+          </a>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Cours en ligne · Maroc
+          </p>
+
+          <!-- MODIFIE ICI -->
+          <p>
+            Du lundi au samedi, de 10 h à 21 h
+            (heure Maroc)
+          </p>
+
+        </address>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       7. PIED DE PAGE
+       ========================================== -->
+
+  <footer class="pied">
+
+    <div class="conteneur barre">
+
+      <!-- MODIFIE ICI : le script insère automatiquement l’année. -->
+
+      <p>
+        © <span id="annee"></span>
+        Ufuq Lab. Tous droits réservés.
+      </p>
+
+      <!-- Icônes seules.
+           Ajoute les liens quand tes comptes seront prêts. -->
+
+      <div class="reseaux">
+
+        <!-- MODIFIE ICI : Instagram. -->
+
+        <svg width="24"
+             height="24"
+             viewBox="0 0 24 24"
+             role="img"
+             aria-label="Instagram"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <rect x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"/>
+
+          <circle cx="12" cy="12" r="4"/>
+
+          <circle cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"/>
+
+        </svg>
+
+        <!-- MODIFIE ICI : Facebook. -->
+
+        <svg width="24"
+             height="24"
+             viewBox="0 0 24 24"
+             role="img"
+             aria-label="Facebook"
+             fill="currentColor">
+
+          <path d="M14 22V13h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v9Z"/>
+
+        </svg>
+
+        <!-- MODIFIE ICI : TikTok. -->
+
+        <svg width="24"
+             height="24"
+             viewBox="0 0 24 24"
+             role="img"
+             aria-label="TikTok"
+             fill="currentColor">
+
+          <path d="M13 2h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- ==========================================
+       BOUTON RETOUR EN HAUT
+       ========================================== -->
+
+  <!-- MODIFIE ICI : le script affiche ce bouton après défilement. -->
+
+  <button id="retour-haut"
+          type="button"
+          aria-label="Retour en haut"
+          hidden>
+
+    <svg width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         aria-hidden="true">
+
+      <path d="M5 11l7-7 7 7M12 4v16"/>
+
+    </svg>
+
+  </button>
+
+</body>
+</html>

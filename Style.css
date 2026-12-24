@@ -1,0 +1,979 @@
+/* ==========================================
+   1. PALETTE DU SITE
+   Toutes les couleurs sont regroupées ici.
+   ========================================== */
+
+:root {
+  /* MODIFIE ICI : vert pétrole principal */
+  --petrole: #104B50;
+
+  /* MODIFIE ICI : doré principal */
+  --or: #D5A33A;
+
+  /* MODIFIE ICI : vert très foncé */
+  --nuit: #082F35;
+
+  /* MODIFIE ICI : doré clair */
+  --or-clair: #F4C768;
+
+  /* MODIFIE ICI : blanc */
+  --blanc: #FFFFFF;
+
+  /* MODIFIE ICI : fond clair des sections */
+  --fond: #F2F7F6;
+
+  /* MODIFIE ICI : couleur des paragraphes */
+  --texte: #334F53;
+
+  /* MODIFIE ICI : bordures des cartes */
+  --ligne: #D6E4E2;
+
+  /* MODIFIE ICI : texte sur fond foncé */
+  --clair: #D4ECE9;
+
+  /* MODIFIE ICI : traits du dessin technique */
+  --trait: #8FC3BF;
+
+  /* MODIFIE ICI : quadrillage de la bannière */
+  --quadrillage: rgb(212 236 233 / 7%);
+
+  /* MODIFIE ICI : ombres */
+  --ombre: rgb(8 47 53 / 10%);
+
+  /* MODIFIE ICI : transparence */
+  --transparent: transparent;
+
+  /* Largeur maximale du contenu */
+  --largeur: 74rem;
+
+  /* Hauteur du menu principal */
+  --entete: 5rem;
+}
+
+
+/* ==========================================
+   2. RÉGLAGES COMMUNS
+   ========================================== */
+
+/* Facilite le calcul des dimensions */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Évite que le menu fixe cache les titres */
+html {
+  scroll-padding-top: var(--entete);
+}
+
+/* Apparence générale du site */
+body {
+  margin: 0;
+  padding-top: var(--entete);
+
+  font: 1.0625rem/1.65 "Segoe UI", Arial, sans-serif;
+
+  color: var(--texte);
+  background: var(--blanc);
+
+  overflow-wrap: anywhere;
+}
+
+/* Suppression des marges automatiques */
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+/* Les liens héritent de la couleur du texte */
+a {
+  color: inherit;
+}
+
+/* Réglages communs des boutons */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Les images s'adaptent à leur conteneur */
+svg,
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Arrondir les extrémités des icônes */
+svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.symboles {
+  position: absolute;
+}
+
+/* Masquer les éléments qui portent hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Conteneur central du site */
+.conteneur {
+  width: min(90%, var(--largeur));
+  margin-inline: auto;
+}
+
+/* Organisation des éléments en grille */
+.duo,
+.grille {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Organisation en deux colonnes */
+.duo {
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  align-items: start;
+}
+
+/* Alignement horizontal */
+.barre,
+nav,
+.marque,
+.actions,
+.reseaux {
+  display: flex;
+  align-items: center;
+}
+
+.barre {
+  justify-content: space-between;
+}
+
+/* Accessibilité pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--nuit);
+}
+
+/* Lien permettant de passer directement au contenu */
+.evitement {
+  position: fixed;
+  z-index: 110;
+
+  top: -10rem;
+  left: 1rem;
+
+  padding: .7rem 1rem;
+  background: var(--blanc);
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+
+/* ==========================================
+   3. EN-TÊTE FIXE ET NAVIGATION
+   ========================================== */
+
+.entete {
+  position: fixed;
+  inset: 0 0 auto;
+
+  z-index: 100;
+
+  color: var(--petrole);
+  background: var(--blanc);
+
+  box-shadow: 0 2px 16px var(--ombre);
+}
+
+.entete .barre {
+  height: var(--entete);
+}
+
+/* Retirer le soulignement des liens du menu */
+.entete a,
+.bouton {
+  text-decoration: none;
+}
+
+/* Logo et nom de la marque */
+.marque {
+  gap: .65rem;
+
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+/* Le mot Lab est plus léger */
+.marque strong {
+  font-weight: 400;
+}
+
+/* Partie dorée du logo */
+#logo .accent {
+  stroke: var(--or);
+}
+
+/* Menu principal */
+nav {
+  gap: clamp(1rem, 2.3vw, 2.25rem);
+
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Liens du menu */
+nav a:not(.bouton) {
+  padding-block: .6rem;
+  border-bottom: 2px solid var(--transparent);
+}
+
+/* Soulignement doré au survol */
+nav a:not(.bouton):is(:hover, [aria-current="location"]) {
+  border-color: var(--or);
+}
+
+
+/* ==========================================
+   4. BOUTONS ET LIENS DE CONTACT
+   ========================================== */
+
+/* Style commun à tous les boutons */
+.bouton,
+button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .6rem;
+
+  min-height: 3.25rem;
+  padding: .8rem 1.35rem;
+
+  border: 1px solid var(--transparent);
+  border-radius: .55rem;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Empêcher les icônes de rétrécir */
+.bouton svg {
+  flex-shrink: 0;
+}
+
+/* Bouton principal WhatsApp */
+.principal {
+  background: var(--or);
+  color: var(--nuit);
+}
+
+.principal:hover {
+  background: var(--or-clair);
+}
+
+/* Bouton secondaire Appeler */
+.secondaire {
+  color: var(--blanc);
+  border-color: var(--trait);
+}
+
+.secondaire:hover {
+  background: var(--blanc);
+  color: var(--petrole);
+}
+
+/* Bouton Contact et retour en haut */
+.contact-nav,
+#retour-haut {
+  background: var(--petrole);
+  color: var(--blanc);
+}
+
+.contact-nav {
+  min-height: 2.75rem;
+  padding-block: .6rem;
+}
+
+.contact-nav:hover,
+#retour-haut:hover {
+  background: var(--nuit);
+}
+
+/* Dimensions des boutons avec une icône */
+#bouton-menu,
+#retour-haut {
+  width: 2.875rem;
+  min-height: 2.875rem;
+
+  padding: 0;
+}
+
+/* Bouton hamburger */
+#bouton-menu {
+  color: var(--petrole);
+  background: var(--fond);
+}
+
+/* Bouton flottant de retour en haut */
+#retour-haut {
+  position: fixed;
+
+  right: 1rem;
+  bottom: 1rem;
+
+  z-index: 50;
+
+  border-radius: 50%;
+  border-color: var(--trait);
+
+  box-shadow: 0 5px 18px var(--ombre);
+}
+
+
+/* ==========================================
+   5. BANNIÈRE D'ACCUEIL
+   ========================================== */
+
+/* Dégradé vert pétrole */
+.banniere,
+#atouts {
+  color: var(--blanc);
+
+  background: linear-gradient(
+    110deg,
+    var(--nuit),
+    var(--petrole)
+  );
+}
+
+.banniere {
+  position: relative;
+
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+/* Quadrillage inspiré du dessin industriel */
+.banniere::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      var(--quadrillage) 1px,
+      var(--transparent) 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--quadrillage) 1px,
+      var(--transparent) 1px
+    );
+
+  background-size: 2rem 2rem;
+
+  mask-image: linear-gradient(
+    90deg,
+    var(--transparent) 25%,
+    var(--nuit)
+  );
+
+  pointer-events: none;
+}
+
+/* Texte à gauche et mécanisme à droite */
+.banniere .duo {
+  position: relative;
+
+  grid-template-columns: 1.25fr 1fr;
+
+  align-items: center;
+  gap: 3%;
+}
+
+/* Petit texte au-dessus du titre et légende */
+.repere,
+figcaption {
+  display: flex;
+  align-items: center;
+
+  gap: .8rem;
+
+  color: var(--clair);
+
+  font-size: .8125rem;
+  font-weight: 600;
+
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Petit trait doré décoratif */
+.repere::before,
+h2::before {
+  content: "";
+
+  display: block;
+
+  width: 2.6rem;
+  height: 3px;
+
+  background: var(--or);
+}
+
+/* Grand titre de la page */
+h1 {
+  margin-block: 1.35rem;
+
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  letter-spacing: -.045em;
+
+  line-height: 1.06;
+
+  text-wrap: balance;
+}
+
+/* Mise en valeur de Sciences de l'ingénieur */
+h1 span {
+  color: var(--or-clair);
+}
+
+/* Slogan Where systems make sense */
+.slogan {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  color: var(--clair);
+}
+
+/* Groupe des boutons d'accueil */
+.actions {
+  flex-wrap: wrap;
+
+  gap: .85rem;
+
+  margin-top: 2rem;
+}
+
+
+/* ------------------------------------------
+   Dessin technique du système bielle-manivelle
+   ------------------------------------------ */
+
+.mecanisme {
+  width: min(100%, 28rem);
+
+  justify-self: center;
+
+  color: var(--clair);
+}
+
+/* Axes et lignes de construction */
+.mecanisme .guides {
+  stroke: var(--trait);
+  opacity: .65;
+}
+
+/* Pièces métalliques */
+.mecanisme .metal {
+  fill: var(--petrole);
+}
+
+/* Mise en valeur de la bielle */
+.mecanisme .accent {
+  stroke: var(--or-clair);
+}
+
+.mecanisme .bielle {
+  fill: var(--nuit);
+}
+
+/* Noms des composants mécaniques */
+.mecanisme text {
+  font-weight: 600;
+}
+
+/* Légende sous le mécanisme */
+figcaption {
+  justify-content: center;
+  margin-top: .7rem;
+}
+
+
+/* ==========================================
+   6. PRÉSENTATION, SERVICES ET AVIS
+   ========================================== */
+
+/* Espacement vertical des sections */
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+/* Fond clair de certaines sections */
+#services,
+#contact {
+  background: var(--fond);
+}
+
+/* Titres des sections et des cartes */
+h2,
+h3 {
+  color: var(--nuit);
+
+  line-height: 1.2;
+  letter-spacing: -.03em;
+
+  text-wrap: balance;
+}
+
+/* Titres principaux des sections */
+h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+/* Espacement du trait doré */
+h2::before {
+  margin-bottom: 1.1rem;
+}
+
+/* Titres des cartes */
+h3 {
+  font-size: 1.3rem;
+  margin-block: 1.3rem .65rem;
+}
+
+/* Espacement des paragraphes */
+#apropos p + p,
+#contact p {
+  margin-top: .9rem;
+}
+
+/* Apparence de la future photo */
+#apropos img {
+  margin-top: 1.5rem;
+
+  height: auto;
+  border-radius: 1rem;
+}
+
+/* Trois cartes par ligne sur ordinateur */
+.grille {
+  grid-template-columns: repeat(3, 1fr);
+
+  margin-top: 2.5rem;
+}
+
+/* Apparence des cartes */
+.carte {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+
+  border: 1px solid var(--ligne);
+  border-radius: 1rem;
+
+  background: var(--blanc);
+}
+
+/* Icônes des services */
+.carte svg {
+  color: var(--petrole);
+}
+
+/* Description des services */
+.carte p {
+  font-size: 1rem;
+}
+
+/* Avis en attente de vrais témoignages */
+#avis .carte {
+  border-style: dashed;
+  font-style: italic;
+}
+
+
+/* ==========================================
+   7. POURQUOI CHOISIR UFUQ LAB ?
+   ========================================== */
+
+#atouts h2 {
+  color: var(--blanc);
+}
+
+/* Liste des points forts */
+.atouts {
+  padding: 0;
+
+  list-style: none;
+
+  counter-reset: atout;
+}
+
+/* Chaque avantage occupe une ligne */
+.atouts li {
+  counter-increment: atout;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 1.25rem;
+
+  padding-block: 1.1rem;
+
+  border-bottom: 1px solid var(--trait);
+}
+
+.atouts li:first-child {
+  padding-top: 0;
+}
+
+/* Numérotation automatique 01, 02, 03, 04 */
+.atouts li::before {
+  content: counter(atout, decimal-leading-zero);
+
+  flex: none;
+
+  color: var(--or-clair);
+
+  font: bold 1rem monospace;
+}
+
+
+/* ==========================================
+   8. CONTACT ET PIED DE PAGE
+   ========================================== */
+
+/* Organisation de la section Contact */
+#contact .duo {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+/* Bloc des coordonnées */
+address {
+  display: grid;
+  justify-items: start;
+
+  gap: .75rem;
+
+  padding-left: 12%;
+
+  border-left: 1px solid var(--ligne);
+
+  font-style: normal;
+}
+
+#contact address p {
+  margin: 0;
+}
+
+/* Adresse e-mail cliquable */
+address a[href^="mailto:"] {
+  color: var(--petrole);
+
+  font-weight: 700;
+
+  text-underline-offset: .25em;
+}
+
+/* Pied de page */
+.pied {
+  padding: 2rem 0;
+
+  color: var(--clair);
+  background: var(--nuit);
+
+  font-size: .95rem;
+}
+
+/* Icônes des réseaux sociaux */
+.reseaux {
+  gap: 1.25rem;
+  margin-right: 3.5rem;
+}
+
+
+/* ==========================================
+   9. VERSION TABLETTE ET MENU MOBILE
+   ========================================== */
+
+/* Ces règles s'appliquent sous 896 pixels */
+@media (max-width: 56rem) {
+
+  :root {
+    --entete: 4.25rem;
+  }
+
+  /* Deux cartes par ligne */
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Les liens restent accessibles avant
+     l'installation du JavaScript. */
+
+  :root:has(#bouton-menu[hidden]) {
+    --entete: 7rem;
+  }
+
+  .entete .barre {
+    flex-wrap: wrap;
+  }
+
+  .marque {
+    font-size: 1.4rem;
+  }
+
+  .marque svg {
+    width: 2.25rem;
+  }
+
+  nav {
+    width: 100%;
+
+    justify-content: space-between;
+
+    gap: .8rem;
+
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Le JavaScript retirera hidden
+     et changera aria-expanded. */
+
+  #bouton-menu:not([hidden]) + nav {
+    position: absolute;
+
+    inset: 100% 0 auto;
+
+    display: grid;
+    justify-content: stretch;
+
+    gap: .35rem;
+
+    padding: 1rem 5% 1.5rem;
+
+    max-height: calc(100dvh - var(--entete));
+
+    overflow-y: auto;
+
+    background: var(--blanc);
+
+    box-shadow: 0 12px 20px var(--ombre);
+  }
+
+  /* Lorsque le menu hamburger est fermé */
+  #bouton-menu:not([hidden])[aria-expanded="false"] + nav {
+    display: none;
+  }
+
+  /* Réduire légèrement la largeur des boutons */
+  .actions .bouton {
+    padding-inline: 1rem;
+  }
+
+}
+
+
+/* ==========================================
+   10. VERSION PETITS ÉCRANS
+   ========================================== */
+
+/* Écrans de 768 pixels et moins */
+@media (max-width: 48rem) {
+
+  /* Les colonnes passent les unes sous les autres */
+  .duo,
+  .banniere .duo,
+  #contact .duo {
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+  }
+
+  /* Adaptation de la bannière */
+  .banniere {
+    padding-block: 2.75rem 2rem;
+  }
+
+  /* Quadrillage derrière le dessin */
+  .banniere::before {
+    mask-image: linear-gradient(
+      var(--transparent) 30%,
+      var(--nuit)
+    );
+  }
+
+  /* Taille du titre sur téléphone */
+  h1 {
+    font-size: clamp(2.2rem, 8.7vw, 3.6rem);
+  }
+
+  /* Réduction de la taille du mécanisme */
+  .mecanisme {
+    max-width: 23rem;
+  }
+
+  .repere,
+  figcaption {
+    font-size: .75rem;
+    letter-spacing: .08em;
+  }
+
+  /* Lisibilité des légendes mécaniques */
+  .mecanisme text {
+    font-size: 20px;
+  }
+
+  /* Un avis par ligne */
+  #avis .grille {
+    grid-template-columns: 1fr;
+  }
+
+  /* Adaptation des coordonnées */
+  address {
+    padding: 0;
+    border: 0;
+  }
+
+  /* Pied de page centré */
+  .pied .barre {
+    flex-direction: column;
+
+    gap: 1rem;
+
+    text-align: center;
+  }
+
+  .reseaux {
+    margin: 0;
+  }
+
+}
+
+
+/* Menu provisoire sur téléphone,
+   en attendant le JavaScript. */
+
+@media (max-width: 40rem) {
+
+  :root:has(#bouton-menu[hidden]) {
+    --entete: 9.5rem;
+  }
+
+  #bouton-menu[hidden] + nav {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 0;
+
+    font-size: .94rem;
+    text-align: center;
+  }
+
+  .contact-nav {
+    padding-inline: .5rem;
+  }
+
+}
+
+
+/* Téléphones de 576 pixels et moins */
+@media (max-width: 36rem) {
+
+  /* Une seule carte par ligne */
+  .grille {
+    grid-template-columns: 1fr;
+
+    gap: 1rem;
+  }
+
+  /* Boutons empilés verticalement */
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Bouton WhatsApp sur toute la largeur */
+  address .bouton {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================
+   11. ANIMATIONS ET TRANSITIONS
+   ========================================== */
+
+/* Respecter les visiteurs qui préfèrent
+   limiter les animations. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Défilement fluide entre les sections */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Transitions progressives */
+  .bouton,
+  button,
+  .carte {
+    transition:
+      transform .2s,
+      background-color .2s,
+      box-shadow .2s,
+      color .2s;
+  }
+
+  /* Effet au survol avec une souris */
+  @media (hover: hover) {
+
+    .bouton:hover,
+    button:hover,
+    #services .carte:hover {
+      transform: translateY(-3px);
+
+      box-shadow: 0 10px 24px var(--ombre);
+    }
+
+  }
+
+  /* Le JavaScript ajoutera la classe visible
+     lorsque la section apparaîtra à l'écran. */
+
+  .apparition.visible > .conteneur {
+    animation: apparition .55s ease-out;
+  }
+
+  /* Animation d'apparition progressive */
+  @keyframes apparition {
+
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  }
+
+}
